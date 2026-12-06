@@ -1,12 +1,10 @@
 {
-  "name": "Simulador Conta de Água Sabesp",
-  "short_name": "Conta Sabesp",
-  "description": "Calculadora de consumo de água e esgoto Sabesp (URAE-1) com histórico e gráficos.",
+  "name": "Conta de Consumo - Calculadora",
+  "short_name": "Simulador SP",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#f0f7ff",
   "theme_color": "#0369a1",
-  "orientation": "portrait-primary",
   "icons": [
     {
       "src": "icon-192.png",

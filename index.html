@@ -11,22 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Simulador Residencial — Água e Energia SP</title>
-    <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#0369a1">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<style>
+    <style>
         body {
             font-family: 'Inter', sans-serif;
             transition: background-color 0.25s ease;
@@ -58,7 +43,6 @@
         }
     </style>
 </head>
-
 <body id="appBody" class="bg-[#f0f7ff] text-slate-800 antialiased min-h-screen flex flex-col">
 
     <!-- Cabeçalho Dinâmico -->
@@ -78,7 +62,7 @@
                     </div>
                 </div>
 
-<div class="flex items-center gap-2 self-start sm:self-auto">
+                <div class="flex items-center gap-2 self-start sm:self-auto">
                     <button type="button" id="btnImprimir" class="no-print inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white border border-white/25 px-3 py-1.5 rounded-full text-xs font-semibold transition">
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2m-12 0h12v4H6v-4z" />
@@ -111,269 +95,124 @@
             </div>
         </div>
     </header>
-
-<div id="aguaAlertaLeitura" role="alert" class="hidden rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-800 flex items-start gap-2.5">
-                            <svg class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
-                            </svg>
-                            <span>A <strong>Leitura Atual</strong> está menor que a <strong>Leitura Anterior</strong>. O consumo considerado será de 0 m³.</span>
-                        </div>
-
-                        <div class="pt-2 border-t border-slate-100">
-                            <button type="button" id="aguaBtnLimpar"
-                                class="w-full flex items-center justify-center gap-2 rounded-xl border-2 border-sky-200 bg-sky-50/80 hover:bg-sky-100 hover:border-sky-300 active:scale-[0.99] text-sky-800 font-semibold text-sm py-2.5 px-4 transition">
-                                <svg class="w-4 h-4 text-sky-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
-                                </svg>
-                                Limpar e Zerar Leituras
-                            </button>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="bg-white rounded-2xl shadow-sm border border-sky-100 p-5 sm:p-6 space-y-4">
-                    <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
-                        <svg class="w-5 h-5 text-sky-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" />
-                        </svg>
-                        Categoria e Vigência
-                    </h2>
-
-                    <div>
-                        <label for="aguaCategoria" class="block text-sm font-semibold text-slate-700 mb-1">Categoria Residencial</label>
-                        <select id="aguaCategoria" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-sky-500 focus:ring-4 focus:ring-sky-500/15 outline-none transition">
-                            <option value="normal" selected>Residencial Normal (Padrão)</option>
-                            <option value="social2">Residencial Social II (50% desc. até 15 m³)</option>
-                            <option value="social">Residencial Social (CadÚnico / Desempregado)</option>
-                            <option value="vulneravel">Residencial Vulnerável</option>
-                        </select>
-                    </div>
-
-                    <div>
-                        <label for="aguaVigencia" class="block text-sm font-semibold text-slate-700 mb-1">Vigência da Tabela</label>
-                        <select id="aguaVigencia" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-sky-500 focus:ring-4 focus:ring-sky-500/15 outline-none transition">
-                            <option value="2026" selected>Tarifa Vigente 2026 (Atual)</option>
-                            <option value="2027">Previsão Reajuste Jan/2027 (+6,2%)</option>
-                        </select>
-                    </div>
-
-                    <div class="pt-2 border-t border-slate-100 space-y-3">
-                        <label class="flex items-start gap-3 cursor-pointer select-none">
-                            <input type="checkbox" id="aguaCobrarEsgoto" checked class="mt-0.5 w-4 h-4 rounded border-slate-300 text-sky-600 focus:ring-sky-500">
-                            <div class="text-sm">
-                                <span class="font-semibold text-slate-800 block">Cobrança de Esgoto (100%)</span>
-                                <span class="text-xs text-slate-500">Mesmo valor da tarifa de água (padrão Capital/RMSP).</span>
-                            </div>
-                        </label>
-                        <label class="flex items-start gap-3 cursor-pointer select-none">
-                            <input type="checkbox" id="aguaCobrarTrcf" checked class="mt-0.5 w-4 h-4 rounded border-slate-300 text-sky-600 focus:ring-sky-500">
-                            <div class="text-sm">
-                                <span class="font-semibold text-slate-800 block">Incluir Taxa TRCF ARSESP (0,50%)</span>
-                                <span class="text-xs text-slate-500">Incide sobre água + esgoto.</span>
-                            </div>
-                        </label>
-                    </div>
-                </section>
-
-<section class="bg-white rounded-2xl shadow-sm border border-sky-100 p-5 sm:p-6 space-y-3">
-                    <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
-                        <svg class="w-5 h-5 text-sky-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                        </svg>
-                        Registrar Mês no Painel
-                    </h2>
-                    <div>
-                        <label for="aguaMesReferencia" class="block text-sm font-semibold text-slate-700 mb-1">Mês de Referência</label>
-                        <input type="month" id="aguaMesReferencia"
-                            class="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3.5 py-2 text-sm font-medium text-slate-800 focus:border-sky-500 focus:bg-white focus:ring-4 focus:ring-sky-500/15 outline-none transition">
-                    </div>
-                    <button type="button" id="aguaBtnSalvarMes"
-                        class="w-full flex items-center justify-center gap-2 rounded-xl bg-sky-600 hover:bg-sky-700 active:scale-[0.99] text-white font-semibold text-sm py-2.5 px-4 transition">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                        </svg>
-                        Salvar Fechamento no Histórico
-                    </button>
-                    <p id="aguaFeedbackSalvar" aria-live="polite" class="text-xs text-emerald-700 font-medium min-h-[1rem]"></p>
-                </section>
-            </div>
-
-            <!-- Coluna Direita Água: Resultado e Alerta de Faixa -->
-            <div class="lg:col-span-7 space-y-5 print-full">
-                <section class="bg-gradient-to-br from-sky-600 to-blue-700 rounded-2xl shadow-lg text-white p-6 sm:p-7 relative overflow-hidden">
-                    <div class="relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-white/15">
-                        <div>
-                            <span id="aguaBadgeVigencia" class="inline-block text-xs font-semibold uppercase tracking-wider text-cyan-200 mb-1">
-                                Tabela Vigente 2026 • Residencial Normal
-                            </span>
-                            <div id="aguaValorTotal" aria-live="polite" class="text-3xl sm:text-5xl font-extrabold tracking-tight">R$ 0,00</div>
-                        </div>
-                        <div class="bg-white/15 backdrop-blur-sm border border-white/20 rounded-xl px-4 py-2.5 text-left sm:text-right">
-                            <div class="text-xs text-sky-100">Consumo Apurado</div>
-                            <div class="text-xl font-bold text-white"><span id="aguaConsumoM3">0</span> m³</div>
-                            <div class="text-xs text-cyan-200"><span id="aguaConsumoLitros">0</span> litros</div>
-                        </div>
-                    </div>
-
-                    <div class="relative z-10 grid grid-cols-3 gap-2 sm:gap-4 pt-5 text-sm">
-                        <div class="bg-white/10 rounded-xl p-3">
-                            <span class="text-xs text-sky-100 block">Água</span>
-                            <span id="aguaValorAgua" class="font-bold text-base sm:text-lg">R$ 0,00</span>
-                        </div>
-                        <div class="bg-white/10 rounded-xl p-3">
-                            <span class="text-xs text-sky-100 block">Esgoto</span>
-                            <span id="aguaValorEsgoto" class="font-bold text-base sm:text-lg">R$ 0,00</span>
-                        </div>
-                        <div class="bg-white/10 rounded-xl p-3">
-                            <span class="text-xs text-sky-100 block">TRCF (0,50%)</span>
-                            <span id="aguaValorTrcf" class="font-bold text-base sm:text-lg">R$ 0,00</span>
-                        </div>
-                    </div>
-                </section>
-
-                <div id="aguaAlertaFaixa" class="hidden rounded-2xl border p-4 flex items-start gap-3 no-print">
-                    <div id="aguaAlertaFaixaIcone" class="p-2 rounded-xl shrink-0"></div>
-                    <div class="text-sm">
-                        <h3 id="aguaAlertaFaixaTitulo" class="font-bold"></h3>
-                        <p id="aguaAlertaFaixaTexto" class="text-xs sm:text-sm mt-0.5 opacity-90"></p>
-                    </div>
-                </div>
-
-<section class="bg-white rounded-2xl shadow-sm border border-sky-100 p-5 space-y-5">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
-                        <div>
-                            <h2 class="text-base font-bold text-slate-800">Painel Visual • Água</h2>
-                            <p class="text-xs text-slate-500">Evolução mensal em R$ (linhas) e consumo em m³ (barras)</p>
-                        </div>
-                        <span id="aguaBadgeQtdMeses" class="text-xs font-semibold bg-sky-50 text-sky-700 border border-sky-200 px-2.5 py-1 rounded-full self-start sm:self-auto">
-                            0 meses registrados
-                        </span>
-                    </div>
-
-                    <div class="grid grid-cols-3 gap-2.5 sm:gap-4">
-                        <div class="rounded-xl bg-slate-50 border border-slate-200/70 p-3">
-                            <span class="text-[11px] font-medium text-slate-500 block">Média Gasto/Mês</span>
-                            <span id="aguaMediaGasto" class="text-sm sm:text-base font-bold text-sky-800">R$ 0,00</span>
-                        </div>
-                        <div class="rounded-xl bg-slate-50 border border-slate-200/70 p-3">
-                            <span class="text-[11px] font-medium text-slate-500 block">Média Consumo</span>
-                            <span id="aguaMediaConsumo" class="text-sm sm:text-base font-bold text-slate-800">0 m³</span>
-                        </div>
-                        <div class="rounded-xl bg-slate-50 border border-slate-200/70 p-3">
-                            <span class="text-[11px] font-medium text-slate-500 block">Maior Conta</span>
-                            <span id="aguaMaiorGasto" class="text-sm sm:text-base font-bold text-amber-700">R$ 0,00</span>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div class="rounded-xl border border-slate-200/80 bg-slate-50/40 p-3.5">
-                            <div class="flex items-center justify-between mb-2">
-                                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600">Evolução do Valor (R$)</h3>
-                                <span class="text-[11px] font-semibold text-sky-600">Linha</span>
-                            </div>
-                            <div class="relative h-48">
-                                <canvas id="aguaGraficoLinhas"></canvas>
-                            </div>
-                        </div>
-
-                        <div class="rounded-xl border border-slate-200/80 bg-slate-50/40 p-3.5">
-                            <div class="flex items-center justify-between mb-2">
-                                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600">Consumo Mensal (m³)</h3>
-                                <span class="text-[11px] font-semibold text-cyan-700">Barras</span>
-                            </div>
-                            <div class="relative h-48">
-                                <canvas id="aguaGraficoBarras"></canvas>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-<section class="bg-white rounded-2xl shadow-sm border border-sky-100 overflow-hidden">
-                    <div class="px-5 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <div>
-                            <h2 class="text-base font-bold text-slate-800">Memória de Cálculo por Faixa</h2>
-                            <p class="text-xs text-slate-500">Detalhamento por faixa tarifária Sabesp (URAE-1)</p>
-                        </div>
-                        <button type="button" id="aguaBtnCopiar" class="no-print inline-flex items-center gap-1.5 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg transition self-start sm:self-auto">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                            </svg>
-                            <span id="aguaTextoCopiar">Copiar Resumo</span>
-                        </button>
-                    </div>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse text-sm">
-                            <thead>
-                                <tr class="bg-slate-50/80 text-slate-500 text-xs uppercase tracking-wider border-b border-slate-200">
-                                    <th class="py-3 px-4 font-semibold">Faixa</th>
-                                    <th class="py-3 px-3 font-semibold text-center">Qtd.</th>
-                                    <th class="py-3 px-3 font-semibold text-right">Tarifa Água</th>
-                                    <th class="py-3 px-3 font-semibold text-right">Subtotal Água</th>
-                                    <th class="py-3 px-4 font-semibold text-right">Água + Esgoto</th>
-                                </tr>
-                            </thead>
-                            <tbody id="aguaTabelaFaixas" class="divide-y divide-slate-100"></tbody>
-                            <tfoot>
-                                <tr class="bg-sky-50/60 font-semibold text-slate-800 border-t border-sky-100">
-                                    <td class="py-3 px-4" colspan="3">Subtotal Consumo (Água / Esgoto)</td>
-                                    <td class="py-3 px-3 text-right text-sky-800" id="aguaRodapeAgua">R$ 0,00</td>
-                                    <td class="py-3 px-4 text-right text-sky-900" id="aguaRodapeAguaEsgoto">R$ 0,00</td>
-                                </tr>
-                                <tr class="bg-slate-50 text-slate-600 text-xs">
-                                    <td class="py-2.5 px-4" colspan="4">TRCF ARSESP (0,50%)</td>
-                                    <td class="py-2.5 px-4 text-right font-medium" id="aguaRodapeTrcf">R$ 0,00</td>
-                                </tr>
-                                <tr class="bg-sky-700 text-white font-bold">
-                                    <td class="py-3.5 px-4" colspan="4">TOTAL ESTIMADO DA CONTA</td>
-                                    <td class="py-3.5 px-4 text-right text-base" id="aguaRodapeTotal">R$ 0,00</td>
-                                </tr>
-                            </tfoot>
-                        </table>
-                    </div>
-                </section>
-
-                <section class="bg-white rounded-2xl shadow-sm border border-sky-100 overflow-hidden">
-                    <div class="px-5 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <div>
-                            <h2 class="text-base font-bold text-slate-800">Registros Salvos • Água</h2>
-                            <p class="text-xs text-slate-500">Comparativo mensal com barra de consumo em m³</p>
-                        </div>
-                        <details class="no-print relative self-start sm:self-auto">
-                            <summary class="list-none cursor-pointer inline-flex items-center gap-1.5 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg transition">
-                                Opções / Backup
-                            </summary>
-                            <div class="sm:absolute right-0 mt-1.5 w-44 rounded-xl bg-white shadow-lg border border-slate-200 p-1.5 z-20 space-y-1">
-                                <button type="button" id="aguaBtnBackup" class="w-full text-left text-xs font-medium text-slate-700 hover:bg-sky-50 hover:text-sky-700 px-2.5 py-1.5 rounded-lg transition">
-                                    Salvar Backup (JSON)
-                                </button>
-                                <label class="block w-full text-left text-xs font-medium text-slate-700 hover:bg-sky-50 hover:text-sky-700 px-2.5 py-1.5 rounded-lg transition cursor-pointer">
-                                    Restaurar Backup
-                                    <input type="file" id="aguaInputRestaurar" accept=".json" class="hidden">
-                                </label>
-                                <button type="button" id="aguaBtnCsv" class="w-full text-left text-xs font-medium text-slate-500 hover:bg-slate-100 px-2.5 py-1.5 rounded-lg transition border-t border-slate-100">
-                                    Exportar CSV (opcional)
-                                </button>
-                            </div>
-                        </details>
-                    </div>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse text-sm">
-                            <thead>
-                                <tr class="bg-slate-50/80 text-slate-500 text-xs uppercase tracking-wider border-b border-slate-200">
-                                    <th class="py-2.5 px-4 font-semibold">Mês</th>
-                                    <th class="py-2.5 px-3 font-semibold text-center">Leituras</th>
-                                    <th class="py-2.5 px-3 font-semibold">Consumo (m³)</th>
-                                    <th class="py-2.5 px-3 font-semibold text-right">Estimado</th>
-                                    <th class="py-2.5 px-4 font-semibold text-right no-print">Ação</th>
-                                </tr>
-                            </thead>
-                            <tbody id="aguaHistoricoBody" class="divide-y divide-slate-100"></tbody>
-                        </table>
-                    </div>
-                </section>
-            </div>
+<main class="max-w-6xl w-full mx-auto px-4 py-6 sm:py-8 flex-1">
+  <!-- ABA ÁGUA -->
+  <div id="painelAgua" role="tabpanel" aria-labelledby="tabAgua"
+       class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <div class="lg:col-span-5 space-y-5 no-print">
+      <section class="bg-white rounded-2xl shadow-sm border border-sky-100 p-5 sm:p-6 space-y-4">
+        <h2 class="text-base font-bold text-slate-800">Leituras do Hidrômetro (m³)</h2>
+        <div>
+          <label for="aguaLeituraAnterior" class="block text-sm font-semibold mb-1">Leitura anterior</label>
+          <input type="number" id="aguaLeituraAnterior" min="0" step="1" value="100"
+                 class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-lg font-bold">
         </div>
+        <div>
+          <label for="aguaLeituraAtual" class="block text-sm font-semibold mb-1">Leitura atual ou prevista</label>
+          <input type="number" id="aguaLeituraAtual" min="0" step="1" value="110"
+                 class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-lg font-bold">
+          <div class="flex gap-2 mt-2">
+            <button type="button" data-add="1" class="agua-btn-add rounded-lg border px-3 py-1 text-sm">+1</button>
+            <button type="button" data-add="5" class="agua-btn-add rounded-lg border px-3 py-1 text-sm">+5</button>
+            <button type="button" data-add="-1" class="agua-btn-add rounded-lg border px-3 py-1 text-sm">-1</button>
+          </div>
+        </div>
+        <div id="aguaAlertaLeitura" class="hidden rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-800">
+          A leitura atual é menor que a anterior. O consumo considerado será zero.
+        </div>
+        <button type="button" id="aguaBtnLimpar" class="w-full rounded-xl border-2 border-sky-200 bg-sky-50 py-2.5 font-semibold">
+          Limpar e zerar leituras
+        </button>
+      </section>
 
+      <section class="bg-white rounded-2xl shadow-sm border border-sky-100 p-5 sm:p-6 space-y-4">
+        <h2 class="text-base font-bold text-slate-800">Categoria e encargos</h2>
+        <div>
+          <label for="aguaCategoria" class="block text-sm font-semibold mb-1">Categoria residencial</label>
+          <select id="aguaCategoria" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5">
+            <option value="normal">Residencial Normal</option>
+            <option value="social2">Residencial Social II</option>
+            <option value="social">Residencial Social (CadÚnico)</option>
+            <option value="vulneravel">Residencial Vulnerável</option>
+          </select>
+        </div>
+        <div>
+          <label for="aguaVigencia" class="block text-sm font-semibold mb-1">Tabela tarifária</label>
+          <select id="aguaVigencia" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5">
+            <option value="2026">Tabela 2026</option>
+          </select>
+        </div>
+        <label class="flex items-center gap-2 text-sm">
+          <input type="checkbox" id="aguaCobrarEsgoto" checked> Cobrar esgoto
+        </label>
+        <label class="flex items-center gap-2 text-sm">
+          <input type="checkbox" id="aguaCobrarTrcf" checked> Incluir TRCF
+        </label>
+      </section>
+
+      <section class="bg-white rounded-2xl shadow-sm border border-sky-100 p-5 sm:p-6 space-y-3">
+        <h2 class="text-base font-bold text-slate-800">Registrar mês no painel</h2>
+        <label for="aguaMesReferencia" class="block text-sm font-semibold">Mês de referência</label>
+        <input type="month" id="aguaMesReferencia" class="w-full rounded-xl border border-slate-300 px-3.5 py-2">
+        <button type="button" id="aguaBtnSalvarMes" class="w-full rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold py-2.5">
+          Salvar fechamento no histórico
+        </button>
+        <p id="aguaFeedbackSalvar" aria-live="polite" class="text-xs text-emerald-700"></p>
+      </section>
+    </div>
+
+    <div class="lg:col-span-7 space-y-5 print-full">
+      <section class="bg-gradient-to-br from-sky-600 to-blue-700 rounded-2xl shadow-lg text-white p-6 sm:p-7">
+        <span id="aguaBadgeVigencia" class="text-xs font-semibold uppercase tracking-wider text-cyan-200">Tabela vigente 2026</span>
+        <div id="aguaValorTotal" aria-live="polite" class="text-3xl sm:text-5xl font-extrabold mt-2">R$ 0,00</div>
+        <div class="grid grid-cols-3 gap-2 sm:gap-4 pt-5">
+          <div class="bg-white/10 rounded-xl p-3"><span class="text-xs block">Água</span><span id="aguaValorAgua" class="font-bold">R$ 0,00</span></div>
+          <div class="bg-white/10 rounded-xl p-3"><span class="text-xs block">Esgoto</span><span id="aguaValorEsgoto" class="font-bold">R$ 0,00</span></div>
+          <div class="bg-white/10 rounded-xl p-3"><span class="text-xs block">TRCF</span><span id="aguaValorTrcf" class="font-bold">R$ 0,00</span></div>
+        </div>
+        <div class="mt-4 text-sm">Consumo: <strong><span id="aguaConsumoM3">0</span> m³</strong> • <span id="aguaConsumoLitros">0</span> litros</div>
+      </section>
+
+      <div id="aguaAlertaFaixa" class="hidden rounded-2xl border p-4 flex items-start gap-3 no-print">
+        <div id="aguaAlertaFaixaIcone" class="p-2 rounded-xl shrink-0"></div>
+        <div class="text-sm"><h3 id="aguaAlertaFaixaTitulo" class="font-bold"></h3><p id="aguaAlertaFaixaTexto" class="text-xs mt-1"></p></div>
+      </div>
+
+      <section class="bg-white rounded-2xl shadow-sm border border-sky-100 p-5 space-y-4">
+        <h2 class="font-bold">Memória de cálculo por faixa (com tarifa mínima faturável)</h2>
+        <div class="overflow-x-auto"><table class="w-full text-sm text-left">
+          <thead><tr class="bg-slate-50"><th class="p-2">Faixa</th><th class="p-2 text-right">Consumo</th><th class="p-2 text-right">Valor</th></tr></thead>
+          <tbody id="aguaTabelaFaixas"></tbody>
+        </table></div>
+      </section>
+
+      <section class="bg-white rounded-2xl shadow-sm border border-sky-100 p-5 space-y-4">
+        <h2 class="font-bold">Painel visual • Água</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="h-48"><canvas id="aguaGraficoLinhas"></canvas></div>
+          <div class="h-48"><canvas id="aguaGraficoBarras"></canvas></div>
+        </div>
+      </section>
+
+      <section class="bg-white rounded-2xl shadow-sm border border-sky-100 p-5 space-y-3">
+        <div class="flex flex-wrap justify-between gap-2"><h2 class="font-bold">Registros salvos • Água</h2>
+          <div class="flex gap-2">
+            <button type="button" id="aguaBtnCopiar" class="text-xs border rounded-lg px-3 py-1.5">Copiar resumo</button>
+            <button type="button" id="aguaBtnBackup" class="text-xs border rounded-lg px-3 py-1.5">Backup JSON</button>
+            <button type="button" id="aguaBtnCsv" class="text-xs border rounded-lg px-3 py-1.5">Exportar CSV</button>
+            <label class="text-xs border rounded-lg px-3 py-1.5 cursor-pointer">Restaurar<input type="file" id="aguaInputRestaurar" accept=".json" class="hidden"></label>
+          </div>
+        </div>
+        <span id="aguaBadgeQtdMeses" class="text-xs text-slate-500"></span>
+        <div class="overflow-x-auto"><table class="w-full text-sm text-left">
+          <thead><tr class="bg-slate-50"><th class="p-2">Mês</th><th class="p-2">Consumo</th><th class="p-2 text-right">Total</th><th class="p-2">Ação</th></tr></thead>
+          <tbody id="aguaHistoricoBody"></tbody>
+        </table></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ABA ENERGIA -->
 <!-- ==================== ABA 2: ENERGIA ==================== -->
         <div id="painelEnergia" role="tabpanel" aria-labelledby="tabEnergia" class="hidden grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
@@ -417,7 +256,7 @@
                             </div>
                         </div>
 
-<div id="energiaAlertaLeitura" role="alert" class="hidden rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-800 flex items-start gap-2.5">
+                        <div id="energiaAlertaLeitura" role="alert" class="hidden rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-800 flex items-start gap-2.5">
                             <svg class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
                             </svg>
@@ -478,70 +317,23 @@
                         </label>
                     </div>
                 </section>
-
-<section class="bg-white rounded-2xl shadow-sm border border-amber-100 p-5 sm:p-6 space-y-3">
-                    <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
-                        <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                        </svg>
-                        Registrar Mês no Painel
-                    </h2>
-                    <div>
-                        <label for="energiaMesReferencia" class="block text-sm font-semibold text-slate-700 mb-1">Mês de Referência</label>
-                        <input type="month" id="energiaMesReferencia"
-                            class="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3.5 py-2 text-sm font-medium text-slate-800 focus:border-amber-500 focus:bg-white focus:ring-4 focus:ring-amber-500/15 outline-none transition">
-                    </div>
-                    <button type="button" id="energiaBtnSalvarMes"
-                        class="w-full flex items-center justify-center gap-2 rounded-xl bg-amber-600 hover:bg-amber-700 active:scale-[0.99] text-white font-semibold text-sm py-2.5 px-4 transition">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                        </svg>
-                        Salvar Fechamento no Histórico
-                    </button>
-                    <p id="energiaFeedbackSalvar" aria-live="polite" class="text-xs text-emerald-700 font-medium min-h-[1rem]"></p>
+                <section class="bg-white rounded-2xl shadow-sm border border-amber-100 p-5 sm:p-6 space-y-3">
+                  <h2 class="font-bold">Registrar mês no painel</h2>
+                  <label for="energiaMesReferencia" class="block text-sm font-semibold">Mês de referência</label>
+                  <input type="month" id="energiaMesReferencia" class="w-full rounded-xl border border-slate-300 px-3.5 py-2">
+                  <button type="button" id="energiaBtnSalvarMes" class="w-full rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-semibold py-2.5">Salvar fechamento no histórico</button>
+                  <p id="energiaFeedbackSalvar" aria-live="polite" class="text-xs text-emerald-700"></p>
                 </section>
-            </div>
-
-            <!-- Coluna Direita Energia: Resultado e Alerta de Faixa -->
-            <div class="lg:col-span-7 space-y-5 print-full">
-                <section class="bg-gradient-to-br from-amber-600 to-orange-700 rounded-2xl shadow-lg text-white p-6 sm:p-7 relative overflow-hidden">
-                    <div class="relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-white/15">
-                        <div>
-                            <span id="energiaBadgeCategoria" class="inline-block text-xs font-semibold uppercase tracking-wider text-amber-100 mb-1">
-                                Residencial Convencional (B1)
-                            </span>
-                            <div id="energiaValorTotal" aria-live="polite" class="text-3xl sm:text-5xl font-extrabold tracking-tight">R$ 0,00</div>
-                        </div>
-                        <div class="bg-white/15 backdrop-blur-sm border border-white/20 rounded-xl px-4 py-2.5 text-left sm:text-right">
-                            <div class="text-xs text-amber-100">Consumo Apurado</div>
-                            <div class="text-xl font-bold text-white"><span id="energiaConsumoKwh">0</span> kWh</div>
-                            <div id="energiaStatusBandeira" class="text-xs text-amber-200">Bandeira Verde</div>
-                        </div>
-                    </div>
-
-                    <div class="relative z-10 grid grid-cols-3 gap-2 sm:gap-4 pt-5 text-sm">
-                        <div class="bg-white/10 rounded-xl p-3">
-                            <span class="text-xs text-amber-100 block">Consumo + Band.</span>
-                            <span id="energiaValorBase" class="font-bold text-base sm:text-lg">R$ 0,00</span>
-                        </div>
-                        <div class="bg-white/10 rounded-xl p-3">
-                            <span class="text-xs text-amber-100 block">Tributos Est.</span>
-                            <span id="energiaValorTributos" class="font-bold text-base sm:text-lg">R$ 0,00</span>
-                        </div>
-                        <div class="bg-white/10 rounded-xl p-3">
-                            <span class="text-xs text-amber-100 block">CIP / Ilum. Púb.</span>
-                            <span id="energiaValorCipCard" class="font-bold text-base sm:text-lg">R$ 0,00</span>
-                        </div>
-                    </div>
-                </section>
-
-                <div id="energiaAlertaFaixa" class="hidden rounded-2xl border p-4 flex items-start gap-3 no-print">
-                    <div id="energiaAlertaFaixaIcone" class="p-2 rounded-xl shrink-0"></div>
-                    <div class="text-sm">
-                        <h3 id="energiaAlertaFaixaTitulo" class="font-bold"></h3>
-                        <p id="energiaAlertaFaixaTexto" class="text-xs sm:text-sm mt-0.5 opacity-90"></p>
-                    </div>
-                </div>
+    </div>
+    <div class="lg:col-span-7 space-y-5 print-full">
+      <section class="bg-gradient-to-br from-amber-600 to-orange-700 rounded-2xl shadow-lg text-white p-6">
+        <span class="text-xs uppercase tracking-wider text-amber-100">Estimativa da conta de energia</span>
+        <div id="energiaValorTotal" aria-live="polite" class="text-3xl sm:text-5xl font-extrabold mt-2">R$ 0,00</div>
+      </section>
+      <div id="energiaAlertaFaixa" class="hidden rounded-2xl border p-4 flex items-start gap-3 no-print">
+        <div id="energiaAlertaFaixaIcone" class="p-2 rounded-xl shrink-0"></div>
+        <div class="text-sm"><h3 id="energiaAlertaFaixaTitulo" class="font-bold"></h3><p id="energiaAlertaFaixaTexto" class="text-xs mt-1"></p></div>
+      </div>
 
 <section class="bg-white rounded-2xl shadow-sm border border-amber-100 p-5 space-y-5">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
@@ -592,7 +384,7 @@
                     </div>
                 </section>
 
-<section class="bg-white rounded-2xl shadow-sm border border-amber-100 overflow-hidden">
+                <section class="bg-white rounded-2xl shadow-sm border border-amber-100 overflow-hidden">
                     <div class="px-5 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div>
                             <h2 class="text-base font-bold text-slate-800">Memória de Cálculo por Faixa</h2>
@@ -690,7 +482,6 @@
     </footer>
 
     <script>
-
 const STORAGE_AGUA_ESTADO = 'simulador_unificado_agua_estado_v1';
         const STORAGE_AGUA_HIST = 'simulador_unificado_agua_hist_v1';
         const STORAGE_ENERGIA_ESTADO = 'simulador_unificado_energia_estado_v1';
@@ -767,42 +558,46 @@ const STORAGE_AGUA_ESTADO = 'simulador_unificado_agua_estado_v1';
             vermelha2: { nome: 'Bandeira Vermelha P2', taxaPor100Kwh: 7.877 }
         };
 
-const tabAgua = document.getElementById('tabAgua');
-        const tabEnergia = document.getElementById('tabEnergia');
-        const painelAgua = document.getElementById('painelAgua');
-        const painelEnergia = document.getElementById('painelEnergia');
+        function $(id) { return document.getElementById(id); }
+        function setTexto(id, txt) { const el = $(id); if (el) el.textContent = txt; }
+        function setHtml(id, html) { const el = $(id); if (el) el.innerHTML = html; }
 
-        const aguaAnt = document.getElementById('aguaLeituraAnterior');
-        const aguaAtu = document.getElementById('aguaLeituraAtual');
-        const aguaCat = document.getElementById('aguaCategoria');
-        const aguaVig = document.getElementById('aguaVigencia');
-        const aguaEsg = document.getElementById('aguaCobrarEsgoto');
-        const aguaTrc = document.getElementById('aguaCobrarTrcf');
-        const aguaMes = document.getElementById('aguaMesReferencia');
+        const tabAgua = $('tabAgua');
+        const tabEnergia = $('tabEnergia');
+        const painelAgua = $('painelAgua');
+        const painelEnergia = $('painelEnergia');
 
-        const energiaAnt = document.getElementById('energiaLeituraAnterior');
-        const energiaAtu = document.getElementById('energiaLeituraAtual');
-        const energiaCat = document.getElementById('energiaCategoria');
-        const energiaBan = document.getElementById('energiaBandeira');
-        const energiaCip = document.getElementById('energiaCip');
-        const energiaTrib = document.getElementById('energiaIncluirTributos');
-        const energiaMes = document.getElementById('energiaMesReferencia');
+        const aguaAnt = $('aguaLeituraAnterior');
+        const aguaAtu = $('aguaLeituraAtual');
+        const aguaCat = $('aguaCategoria');
+        const aguaVig = $('aguaVigencia');
+        const aguaEsg = $('aguaCobrarEsgoto');
+        const aguaTrc = $('aguaCobrarTrcf');
+        const aguaMes = $('aguaMesReferencia');
+
+        const energiaAnt = $('energiaLeituraAnterior');
+        const energiaAtu = $('energiaLeituraAtual');
+        const energiaCat = $('energiaCategoria');
+        const energiaBan = $('energiaBandeira');
+        const energiaCip = $('energiaCip');
+        const energiaTrib = $('energiaIncluirTributos');
+        const energiaMes = $('energiaMesReferencia');
 
         let aguaGrafLinhas = null;
         let aguaGrafBarras = null;
         let energiaGrafLinhas = null;
         let energiaGrafBarras = null;
 
-function formatarBRL(valor) {
-            return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        function formatarBRL(valor) {
+            return (Number(valor) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
         }
 
         function formatarMesCurto(mesIso) {
-            if (!mesIso || !mesIso.includes('-')) return mesIso;
+            if (!mesIso || !mesIso.includes('-')) return mesIso || '';
             const [ano, mes] = mesIso.split('-');
             const nomes = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
             const idx = parseInt(mes, 10) - 1;
-            return `${nomes[idx] || mes}/${ano.slice(2)}`;
+            return `${nomes[idx] || mes}/${(ano || '').slice(2)}`;
         }
 
         function lerJsonSeguro(chave, padrao) {
@@ -827,102 +622,97 @@ function formatarBRL(valor) {
                     return true;
                 } catch (e) {}
             }
-            const ta = document.createElement('textarea');
-            ta.value = texto;
-            document.body.appendChild(ta);
-            ta.select();
-            const ok = document.execCommand('copy');
-            document.body.removeChild(ta);
-            return ok;
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = texto;
+                document.body.appendChild(ta);
+                ta.select();
+                const ok = document.execCommand('copy');
+                document.body.removeChild(ta);
+                return ok;
+            } catch (e) {
+                return false;
+            }
         }
-
 function alternarAba(aba) {
             const isEnergia = aba === 'energia';
-            const body = document.getElementById('appBody');
-            const header = document.getElementById('appHeader');
-            const badge = document.getElementById('headerBadge');
-            const iconSvg = document.getElementById('headerIconSvg');
+            const body = $('appBody');
+            const header = $('appHeader');
+            const badge = $('headerBadge');
+            const iconSvg = $('headerIconSvg');
             const metaTheme = document.querySelector('meta[name="theme-color"]');
 
-            tabAgua.setAttribute('aria-selected', String(!isEnergia));
-            tabEnergia.setAttribute('aria-selected', String(isEnergia));
+            if (tabAgua) tabAgua.setAttribute('aria-selected', String(!isEnergia));
+            if (tabEnergia) tabEnergia.setAttribute('aria-selected', String(isEnergia));
 
             if (isEnergia) {
-                painelAgua.classList.add('hidden');
-                painelAgua.classList.remove('grid');
-                painelEnergia.classList.remove('hidden');
-                painelEnergia.classList.add('grid');
-
-                tabEnergia.className = 'flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-bold transition bg-white text-amber-900 shadow-sm';
-                tabAgua.className = 'flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-semibold transition text-white/90 hover:bg-white/10';
-
-                body.className = 'bg-[#fffbeb] text-slate-800 antialiased min-h-screen flex flex-col';
-                header.className = 'bg-gradient-to-r from-amber-600 via-orange-600 to-amber-700 text-white shadow-md transition-colors duration-300';
-                badge.className = 'bg-amber-950/35 px-3 py-1.5 rounded-full border border-amber-300/30 text-xs font-medium text-amber-100 flex items-center gap-2';
-                iconSvg.className = 'w-8 h-8 text-amber-100';
-                iconSvg.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />';
-                document.getElementById('headerTitulo').textContent = 'Simulador Conta de Energia';
-                document.getElementById('headerSubtitulo').textContent = 'Residencial • São Paulo / SP (kWh, Bandeiras e Tributos)';
-                document.getElementById('headerBadgeTexto').textContent = 'Tarifa Residencial SP';
+                if (painelAgua) { painelAgua.classList.add('hidden'); painelAgua.classList.remove('grid'); }
+                if (painelEnergia) { painelEnergia.classList.remove('hidden'); painelEnergia.classList.add('grid'); }
+                if (tabEnergia) tabEnergia.className = 'flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-bold transition bg-white text-amber-900 shadow-sm';
+                if (tabAgua) tabAgua.className = 'flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-semibold transition text-white/90 hover:bg-white/10';
+                if (body) body.className = 'bg-[#fffbeb] text-slate-800 antialiased min-h-screen flex flex-col';
+                if (header) header.className = 'bg-gradient-to-r from-amber-600 via-orange-600 to-amber-700 text-white shadow-md transition-colors duration-300';
+                if (badge) badge.className = 'bg-amber-950/35 px-3 py-1.5 rounded-full border border-amber-300/30 text-xs font-medium text-amber-100 flex items-center gap-2';
+                if (iconSvg) {
+                    iconSvg.className = 'w-8 h-8 text-amber-100';
+                    iconSvg.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />';
+                }
+                setTexto('headerTitulo', 'Simulador Conta de Energia');
+                setTexto('headerSubtitulo', 'Residencial • São Paulo / SP (kWh, Bandeiras e Tributos)');
+                setTexto('headerBadgeTexto', 'Tarifa Residencial SP');
                 if (metaTheme) metaTheme.setAttribute('content', '#b45309');
-
                 if (energiaGrafLinhas) energiaGrafLinhas.resize();
                 if (energiaGrafBarras) energiaGrafBarras.resize();
             } else {
-                painelEnergia.classList.add('hidden');
-                painelEnergia.classList.remove('grid');
-                painelAgua.classList.remove('hidden');
-                painelAgua.classList.add('grid');
-
-                tabAgua.className = 'flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-bold transition bg-white text-sky-900 shadow-sm';
-                tabEnergia.className = 'flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-semibold transition text-white/90 hover:bg-white/10';
-
-                body.className = 'bg-[#f0f7ff] text-slate-800 antialiased min-h-screen flex flex-col';
-                header.className = 'bg-gradient-to-r from-sky-700 via-blue-700 to-cyan-700 text-white shadow-md transition-colors duration-300';
-                badge.className = 'bg-sky-900/40 px-3 py-1.5 rounded-full border border-sky-400/30 text-xs font-medium text-cyan-100 flex items-center gap-2';
-                iconSvg.className = 'w-8 h-8 text-cyan-200';
-                iconSvg.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M12 2.25c0 0-7.5 8.25-7.5 13.5a7.5 7.5 0 0015 0c0-5.25-7.5-13.5-7.5-13.5z" /><path stroke-linecap="round" stroke-linejoin="round" d="M8.5 15.5a3.5 3.5 0 003.5 3.5" />';
-                document.getElementById('headerTitulo').textContent = 'Simulador Conta de Água';
-                document.getElementById('headerSubtitulo').textContent = 'Sabesp • Capital e Região Metropolitana de São Paulo';
-                document.getElementById('headerBadgeTexto').textContent = 'Tabela URAE-1';
+                if (painelEnergia) { painelEnergia.classList.add('hidden'); painelEnergia.classList.remove('grid'); }
+                if (painelAgua) { painelAgua.classList.remove('hidden'); painelAgua.classList.add('grid'); }
+                if (tabAgua) tabAgua.className = 'flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-bold transition bg-white text-sky-900 shadow-sm';
+                if (tabEnergia) tabEnergia.className = 'flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-semibold transition text-white/90 hover:bg-white/10';
+                if (body) body.className = 'bg-[#f0f7ff] text-slate-800 antialiased min-h-screen flex flex-col';
+                if (header) header.className = 'bg-gradient-to-r from-sky-700 via-blue-700 to-cyan-700 text-white shadow-md transition-colors duration-300';
+                if (badge) badge.className = 'bg-sky-900/40 px-3 py-1.5 rounded-full border border-sky-400/30 text-xs font-medium text-cyan-100 flex items-center gap-2';
+                if (iconSvg) {
+                    iconSvg.className = 'w-8 h-8 text-cyan-200';
+                    iconSvg.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M12 2.25c0 0-7.5 8.25-7.5 13.5a7.5 7.5 0 0015 0c0-5.25-7.5-13.5-7.5-13.5z" /><path stroke-linecap="round" stroke-linejoin="round" d="M8.5 15.5a3.5 3.5 0 003.5 3.5" />';
+                }
+                setTexto('headerTitulo', 'Simulador Conta de Água');
+                setTexto('headerSubtitulo', 'Sabesp • Capital e Região Metropolitana de São Paulo');
+                setTexto('headerBadgeTexto', 'Tabela URAE-1');
                 if (metaTheme) metaTheme.setAttribute('content', '#0369a1');
-
                 if (aguaGrafLinhas) aguaGrafLinhas.resize();
                 if (aguaGrafBarras) aguaGrafBarras.resize();
             }
 
             try { localStorage.setItem(STORAGE_ABA_ATIVA, aba); } catch (e) {}
         }
-
 function salvarEstadoAgua() {
             gravarJsonSeguro(STORAGE_AGUA_ESTADO, {
-                anterior: aguaAnt.value,
-                atual: aguaAtu.value,
-                categoria: aguaCat.value,
-                vigencia: aguaVig.value,
-                esgoto: aguaEsg.checked,
-                trcf: aguaTrc.checked,
-                mes: aguaMes.value
+                anterior: aguaAnt ? aguaAnt.value : '1420',
+                atual: aguaAtu ? aguaAtu.value : '1434',
+                categoria: aguaCat ? aguaCat.value : 'normal',
+                vigencia: aguaVig ? aguaVig.value : '2026',
+                esgoto: aguaEsg ? aguaEsg.checked : true,
+                trcf: aguaTrc ? aguaTrc.checked : true,
+                mes: aguaMes ? aguaMes.value : ''
             });
         }
 
         function carregarEstadoAgua() {
             const st = lerJsonSeguro(STORAGE_AGUA_ESTADO, null);
             if (!st) return;
-            if (typeof st.anterior === 'string') aguaAnt.value = st.anterior;
-            if (typeof st.atual === 'string') aguaAtu.value = st.atual;
-            if (st.categoria && TABELAS_AGUA_2026[st.categoria]) aguaCat.value = st.categoria;
-            if (st.vigencia === '2026' || st.vigencia === '2027') aguaVig.value = st.vigencia;
-            if (typeof st.esgoto === 'boolean') aguaEsg.checked = st.esgoto;
-            if (typeof st.trcf === 'boolean') aguaTrc.checked = st.trcf;
-            if (typeof st.mes === 'string' && st.mes) aguaMes.value = st.mes;
+            if (aguaAnt && typeof st.anterior === 'string') aguaAnt.value = st.anterior;
+            if (aguaAtu && typeof st.atual === 'string') aguaAtu.value = st.atual;
+            if (aguaCat && st.categoria && TABELAS_AGUA_2026[st.categoria]) aguaCat.value = st.categoria;
+            if (aguaVig && (st.vigencia === '2026' || st.vigencia === '2027')) aguaVig.value = st.vigencia;
+            if (aguaEsg && typeof st.esgoto === 'boolean') aguaEsg.checked = st.esgoto;
+            if (aguaTrc && typeof st.trcf === 'boolean') aguaTrc.checked = st.trcf;
+            if (aguaMes && typeof st.mes === 'string' && st.mes) aguaMes.value = st.mes;
         }
 
         function atualizarAlertaFaixaAgua(consumo, faixas, temEsgoto) {
-            const box = document.getElementById('aguaAlertaFaixa');
-            const icone = document.getElementById('aguaAlertaFaixaIcone');
-            const titulo = document.getElementById('aguaAlertaFaixaTitulo');
-            const texto = document.getElementById('aguaAlertaFaixaTexto');
+            const box = $('aguaAlertaFaixa');
+            const icone = $('aguaAlertaFaixaIcone');
+            if (!box || !icone) return;
 
             let idxAtual = -1;
             for (let i = 0; i < faixas.length; i++) {
@@ -941,30 +731,33 @@ function salvarEstadoAgua() {
                 box.className = 'rounded-2xl border border-sky-200 bg-sky-50 text-sky-900 p-4 flex items-start gap-3 no-print';
                 icone.className = 'p-2 rounded-xl shrink-0 bg-sky-100 text-sky-700';
                 icone.innerHTML = '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" /></svg>';
-                titulo.textContent = dist === 0
+                setTexto('aguaAlertaFaixaTitulo', dist === 0
                     ? `Limite da faixa de ${atualFaixa.max} m³ atingido!`
-                    : `Falta${dist === 1 ? '' : 'm'} ${dist} m³ para mudar de faixa`;
-                texto.innerHTML = `Excedentes acima de <strong>${atualFaixa.max} m³</strong> entram em <strong>${proxFaixa.label}</strong> (${formatarBRL(custoProx)}/m³${temEsgoto ? ' c/ esgoto' : ''}).`;
+                    : `Falta${dist === 1 ? '' : 'm'} ${dist} m³ para mudar de faixa`);
+                setHtml('aguaAlertaFaixaTexto', `Excedentes acima de <strong>${atualFaixa.max} m³</strong> entram em <strong>${proxFaixa.label}</strong> (${formatarBRL(custoProx)}/m³${temEsgoto ? ' c/ esgoto' : ''}).`);
             } else {
                 box.classList.add('hidden');
             }
         }
 
-function calcularAgua() {
-            const anterior = parseInt(aguaAnt.value, 10) || 0;
-            const atual = parseInt(aguaAtu.value, 10) || 0;
-            const alerta = document.getElementById('aguaAlertaLeitura');
-            if (aguaAtu.value !== '' && atual < anterior) {
-                alerta.classList.remove('hidden');
-            } else {
-                alerta.classList.add('hidden');
+        function calcularAgua() {
+            const anterior = aguaAnt ? (parseInt(aguaAnt.value, 10) || 0) : 0;
+            const atual = aguaAtu ? (parseInt(aguaAtu.value, 10) || 0) : 0;
+            const alerta = $('aguaAlertaLeitura');
+            if (alerta) {
+                if (aguaAtu && aguaAtu.value !== '' && atual < anterior) {
+                    alerta.classList.remove('hidden');
+                } else {
+                    alerta.classList.add('hidden');
+                }
             }
 
             const consumo = Math.max(0, atual - anterior);
-            const tabela = TABELAS_AGUA_2026[aguaCat.value];
-            const fator = aguaVig.value === '2027' ? 1.062 : 1.0;
-            const temEsgoto = aguaEsg.checked;
-            const temTrcf = aguaTrc.checked;
+            const catKey = (aguaCat && TABELAS_AGUA_2026[aguaCat.value]) ? aguaCat.value : 'normal';
+            const tabela = TABELAS_AGUA_2026[catKey];
+            const fator = (aguaVig && aguaVig.value === '2027') ? 1.062 : 1.0;
+            const temEsgoto = aguaEsg ? aguaEsg.checked : true;
+            const temTrcf = aguaTrc ? aguaTrc.checked : true;
 
             let totalAgua = 0;
             const faixasCalc = tabela.faixas.map((f) => {
@@ -972,15 +765,17 @@ function calcularAgua() {
                 let qtd = 0;
                 let subAgua = 0;
                 if (f.isFixed) {
+                    // Tarifa mínima faturável: cobra o valor fixo da primeira faixa
+                    // mesmo quando o consumo medido é zero, para ligação ativa.
                     qtd = Math.min(consumo, f.max);
-                    subAgua = consumo > 0 ? tarifaAplicada : 0;
+                    subAgua = tarifaAplicada;
                 } else if (consumo > f.min) {
                     const teto = f.max === Infinity ? consumo : Math.min(consumo, f.max);
                     qtd = teto - f.min;
                     subAgua = qtd * tarifaAplicada;
                 }
                 totalAgua += subAgua;
-                return { ...f, tarifaAplicada, qtd, subAgua, ativa: (f.isFixed && consumo > 0) || qtd > 0 };
+                return { ...f, tarifaAplicada, qtd, subAgua, ativa: f.isFixed || qtd > 0 };
             });
 
             const totalEsgoto = temEsgoto ? totalAgua : 0;
@@ -988,110 +783,119 @@ function calcularAgua() {
             const valTrcf = temTrcf ? subAguaEsgoto * 0.005 : 0;
             const totalGeral = subAguaEsgoto + valTrcf;
 
-            document.getElementById('aguaBadgeVigencia').textContent =
-                (aguaVig.value === '2027' ? 'Reajuste 2027 (+6,2%)' : 'Tabela Vigente 2026') + ` • ${tabela.nome}`;
-            document.getElementById('aguaValorTotal').textContent = formatarBRL(totalGeral);
-            document.getElementById('aguaConsumoM3').textContent = consumo.toLocaleString('pt-BR');
-            document.getElementById('aguaConsumoLitros').textContent = (consumo * 1000).toLocaleString('pt-BR');
-            document.getElementById('aguaValorAgua').textContent = formatarBRL(totalAgua);
-            document.getElementById('aguaValorEsgoto').textContent = temEsgoto ? formatarBRL(totalEsgoto) : 'Não cobrado';
-            document.getElementById('aguaValorTrcf').textContent = temTrcf ? formatarBRL(valTrcf) : 'Não cobrada';
+            setTexto('aguaBadgeVigencia', ((aguaVig && aguaVig.value === '2027') ? 'Reajuste 2027 (+6,2%)' : 'Tabela Vigente 2026') + ` • ${tabela.nome}`);
+            setTexto('aguaValorTotal', formatarBRL(totalGeral));
+            setTexto('aguaConsumoM3', consumo.toLocaleString('pt-BR'));
+            setTexto('aguaConsumoLitros', (consumo * 1000).toLocaleString('pt-BR'));
+            setTexto('aguaValorAgua', formatarBRL(totalAgua));
+            setTexto('aguaValorEsgoto', temEsgoto ? formatarBRL(totalEsgoto) : 'Não cobrado');
+            setTexto('aguaValorTrcf', temTrcf ? formatarBRL(valTrcf) : 'Não cobrada');
 
-            const tbody = document.getElementById('aguaTabelaFaixas');
-            tbody.innerHTML = '';
-            faixasCalc.forEach((f) => {
-                const tr = document.createElement('tr');
-                tr.className = f.ativa ? 'bg-white text-slate-800' : 'bg-slate-50/40 text-slate-400';
-                const subComEsgoto = temEsgoto ? f.subAgua * 2 : f.subAgua;
-                tr.innerHTML = `
-                    <td class="py-3 px-4 font-medium">${f.label}</td>
-                    <td class="py-3 px-3 text-center">${f.qtd} m³</td>
-                    <td class="py-3 px-3 text-right">${formatarBRL(f.tarifaAplicada)}</td>
-                    <td class="py-3 px-3 text-right font-semibold">${formatarBRL(f.subAgua)}</td>
-                    <td class="py-3 px-4 text-right font-bold ${f.ativa ? 'text-sky-700' : ''}">${formatarBRL(subComEsgoto)}</td>
-                `;
-                tbody.appendChild(tr);
-            });
+            const tbody = $('aguaTabelaFaixas');
+            if (tbody) {
+                tbody.innerHTML = '';
+                faixasCalc.forEach((f) => {
+                    const tr = document.createElement('tr');
+                    tr.className = f.ativa ? 'bg-white text-slate-800' : 'bg-slate-50/40 text-slate-400';
+                    const subComEsgoto = temEsgoto ? f.subAgua * 2 : f.subAgua;
+                    tr.innerHTML = `
+                        <td class="py-3 px-4 font-medium">${f.label}</td>
+                        <td class="py-3 px-3 text-center">${f.qtd} m³</td>
+                        <td class="py-3 px-3 text-right">${formatarBRL(f.tarifaAplicada)}</td>
+                        <td class="py-3 px-3 text-right font-semibold">${formatarBRL(f.subAgua)}</td>
+                        <td class="py-3 px-4 text-right font-bold ${f.ativa ? 'text-sky-700' : ''}">${formatarBRL(subComEsgoto)}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
 
-            document.getElementById('aguaRodapeAgua').textContent = formatarBRL(totalAgua);
-            document.getElementById('aguaRodapeAguaEsgoto').textContent = formatarBRL(subAguaEsgoto);
-            document.getElementById('aguaRodapeTrcf').textContent = formatarBRL(valTrcf);
-            document.getElementById('aguaRodapeTotal').textContent = formatarBRL(totalGeral);
+            setTexto('aguaRodapeAgua', formatarBRL(totalAgua));
+            setTexto('aguaRodapeAguaEsgoto', formatarBRL(subAguaEsgoto));
+            setTexto('aguaRodapeTrcf', formatarBRL(valTrcf));
+            setTexto('aguaRodapeTotal', formatarBRL(totalGeral));
 
             atualizarAlertaFaixaAgua(consumo, faixasCalc, temEsgoto);
             salvarEstadoAgua();
             return { anterior, atual, consumo, totalGeral };
         }
-
 function renderizarAguaHistorico() {
             const lista = lerJsonSeguro(STORAGE_AGUA_HIST, []);
             const cron = [...lista].sort((a, b) => a.mes.localeCompare(b.mes));
             const labels = cron.map(i => formatarMesCurto(i.mes));
-            const valores = cron.map(i => Number(i.total.toFixed(2)));
-            const consumos = cron.map(i => i.consumo);
+            const valores = cron.map(i => Number((i.total || 0).toFixed(2)));
+            const consumos = cron.map(i => Number(i.consumo || 0));
 
-            document.getElementById('aguaBadgeQtdMeses').textContent =
-                lista.length === 1 ? '1 mês registrado' : `${lista.length} meses registrados`;
+            setTexto('aguaBadgeQtdMeses', lista.length === 1 ? '1 mês registrado' : `${lista.length} meses registrados`);
 
             if (lista.length > 0) {
-                document.getElementById('aguaMediaGasto').textContent = formatarBRL(valores.reduce((a, b) => a + b, 0) / lista.length);
-                document.getElementById('aguaMediaConsumo').textContent = `${(consumos.reduce((a, b) => a + b, 0) / lista.length).toFixed(1).replace('.', ',')} m³`;
-                document.getElementById('aguaMaiorGasto').textContent = formatarBRL(Math.max(...valores));
+                setTexto('aguaMediaGasto', formatarBRL(valores.reduce((a, b) => a + b, 0) / lista.length));
+                setTexto('aguaMediaConsumo', `${(consumos.reduce((a, b) => a + b, 0) / lista.length).toFixed(1).replace('.', ',')} m³`);
+                setTexto('aguaMaiorGasto', formatarBRL(Math.max(...valores)));
             } else {
-                document.getElementById('aguaMediaGasto').textContent = 'R$ 0,00';
-                document.getElementById('aguaMediaConsumo').textContent = '0 m³';
-                document.getElementById('aguaMaiorGasto').textContent = 'R$ 0,00';
+                setTexto('aguaMediaGasto', 'R$ 0,00');
+                setTexto('aguaMediaConsumo', '0 m³');
+                setTexto('aguaMaiorGasto', 'R$ 0,00');
             }
 
-            if (typeof Chart !== 'undefined') {
-                const ctxL = document.getElementById('aguaGraficoLinhas').getContext('2d');
-                if (aguaGrafLinhas) aguaGrafLinhas.destroy();
-                aguaGrafLinhas = new Chart(ctxL, {
-                    type: 'line',
-                    data: {
-                        labels: labels.length ? labels : ['Sem dados'],
-                        datasets: [{
-                            label: 'Valor (R$)',
-                            data: valores.length ? valores : [0],
-                            borderColor: '#0284c7',
-                            backgroundColor: 'rgba(2, 132, 199, 0.14)',
-                            borderWidth: 2.5,
-                            pointRadius: 4,
-                            fill: true,
-                            tension: 0.3
-                        }]
-                    },
-                    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { font: { size: 10 }, callback: v => 'R$ ' + v } }, x: { ticks: { font: { size: 10 } } } } }
-                });
+            try {
+                if (typeof Chart !== 'undefined') {
+                    const canvasL = $('aguaGraficoLinhas');
+                    if (canvasL) {
+                        const ctxL = canvasL.getContext('2d');
+                        if (aguaGrafLinhas) aguaGrafLinhas.destroy();
+                        aguaGrafLinhas = new Chart(ctxL, {
+                            type: 'line',
+                            data: {
+                                labels: labels.length ? labels : ['Sem dados'],
+                                datasets: [{
+                                    label: 'Valor (R$)',
+                                    data: valores.length ? valores : [0],
+                                    borderColor: '#0284c7',
+                                    backgroundColor: 'rgba(2, 132, 199, 0.14)',
+                                    borderWidth: 2.5,
+                                    pointRadius: 4,
+                                    fill: true,
+                                    tension: 0.3
+                                }]
+                            },
+                            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { font: { size: 10 }, callback: v => 'R$ ' + v } }, x: { ticks: { font: { size: 10 } } } } }
+                        });
+                    }
 
-                const ctxB = document.getElementById('aguaGraficoBarras').getContext('2d');
-                if (aguaGrafBarras) aguaGrafBarras.destroy();
-                aguaGrafBarras = new Chart(ctxB, {
-                    type: 'bar',
-                    data: {
-                        labels: labels.length ? labels : ['Sem dados'],
-                        datasets: [{
-                            label: 'Consumo (m³)',
-                            data: consumos.length ? consumos : [0],
-                            backgroundColor: '#0891b2',
-                            borderRadius: 6,
-                            maxBarThickness: 32
-                        }]
-                    },
-                    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { font: { size: 10 }, callback: v => v + ' m³' } }, x: { ticks: { font: { size: 10 } } } } }
-                });
-            }
+                    const canvasB = $('aguaGraficoBarras');
+                    if (canvasB) {
+                        const ctxB = canvasB.getContext('2d');
+                        if (aguaGrafBarras) aguaGrafBarras.destroy();
+                        aguaGrafBarras = new Chart(ctxB, {
+                            type: 'bar',
+                            data: {
+                                labels: labels.length ? labels : ['Sem dados'],
+                                datasets: [{
+                                    label: 'Consumo (m³)',
+                                    data: consumos.length ? consumos : [0],
+                                    backgroundColor: '#0891b2',
+                                    borderRadius: 6,
+                                    maxBarThickness: 32
+                                }]
+                            },
+                            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { font: { size: 10 }, callback: v => v + ' m³' } }, x: { ticks: { font: { size: 10 } } } } }
+                        });
+                    }
+                }
+            } catch (e) {}
 
-            const tbody = document.getElementById('aguaHistoricoBody');
+            const tbody = $('aguaHistoricoBody');
+            if (!tbody) return;
             const desc = [...lista].sort((a, b) => b.mes.localeCompare(a.mes));
             if (!desc.length) {
                 tbody.innerHTML = '<tr><td colspan="5" class="py-6 px-4 text-center text-xs text-slate-400">Nenhum mês salvo ainda.</td></tr>';
                 return;
             }
-            const maxC = Math.max(...desc.map(i => i.consumo), 1);
+            const maxC = Math.max(...desc.map(i => Number(i.consumo || 0)), 1);
             tbody.innerHTML = '';
             desc.forEach((item) => {
-                const pct = Math.min(100, Math.round((item.consumo / maxC) * 100));
+                const cons = Number(item.consumo || 0);
+                const pct = Math.min(100, Math.round((cons / maxC) * 100));
                 const tr = document.createElement('tr');
                 tr.className = 'bg-white text-slate-800 text-xs sm:text-sm';
                 tr.innerHTML = `
@@ -1099,7 +903,7 @@ function renderizarAguaHistorico() {
                     <td class="py-2.5 px-3 text-center text-slate-600">${item.anterior} → ${item.atual}</td>
                     <td class="py-2.5 px-3">
                         <div class="flex items-center gap-2">
-                            <span class="font-semibold w-12 shrink-0">${item.consumo} m³</span>
+                            <span class="font-semibold w-12 shrink-0">${cons} m³</span>
                             <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden"><div class="bg-cyan-600 h-2 rounded-full" style="width:${pct}%"></div></div>
                         </div>
                     </td>
@@ -1116,108 +920,127 @@ function renderizarAguaHistorico() {
                 });
             });
         }
-document.getElementById('aguaBtnSalvarMes').addEventListener('click', () => {
-            const d = calcularAgua();
-            const mes = aguaMes.value || new Date().toISOString().slice(0, 7);
-            const lista = lerJsonSeguro(STORAGE_AGUA_HIST, []).filter(r => r.mes !== mes);
-            lista.push({ mes, anterior: d.anterior, atual: d.atual, consumo: d.consumo, total: d.totalGeral });
-            gravarJsonSeguro(STORAGE_AGUA_HIST, lista);
-            renderizarAguaHistorico();
-            const fb = document.getElementById('aguaFeedbackSalvar');
-            fb.textContent = `Referência ${formatarMesCurto(mes)} salva!`;
-            setTimeout(() => { fb.textContent = ''; }, 2500);
-        });
+const aguaBtnSalvar = $('aguaBtnSalvarMes');
+        if (aguaBtnSalvar) {
+            aguaBtnSalvar.addEventListener('click', () => {
+                const d = calcularAgua();
+                const mes = (aguaMes && aguaMes.value) || new Date().toISOString().slice(0, 7);
+                const lista = lerJsonSeguro(STORAGE_AGUA_HIST, []).filter(r => r.mes !== mes);
+                lista.push({ mes, anterior: d.anterior, atual: d.atual, consumo: d.consumo, total: d.totalGeral });
+                gravarJsonSeguro(STORAGE_AGUA_HIST, lista);
+                renderizarAguaHistorico();
+                setTexto('aguaFeedbackSalvar', `Referência ${formatarMesCurto(mes)} salva!`);
+                setTimeout(() => { setTexto('aguaFeedbackSalvar', ''); }, 2500);
+            });
+        }
 
-        document.getElementById('aguaBtnBackup').addEventListener('click', () => {
-            const payload = { tipo: 'agua_sabesp', exportadoEm: new Date().toISOString(), historico: lerJsonSeguro(STORAGE_AGUA_HIST, []) };
-            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url; a.download = 'backup-agua-sabesp.json'; a.click();
-            URL.revokeObjectURL(url);
-        });
+        const aguaBtnBackup = $('aguaBtnBackup');
+        if (aguaBtnBackup) {
+            aguaBtnBackup.addEventListener('click', () => {
+                const payload = { tipo: 'agua_sabesp', exportadoEm: new Date().toISOString(), historico: lerJsonSeguro(STORAGE_AGUA_HIST, []) };
+                const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url; a.download = 'backup-agua-sabesp.json'; a.click();
+                URL.revokeObjectURL(url);
+            });
+        }
 
-        document.getElementById('aguaInputRestaurar').addEventListener('change', (e) => {
-            const file = e.target.files && e.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = () => {
-                try {
-                    const parsed = JSON.parse(reader.result);
-                    if (Array.isArray(parsed.historico)) {
-                        gravarJsonSeguro(STORAGE_AGUA_HIST, parsed.historico);
-                        renderizarAguaHistorico();
-                    }
-                } catch (err) {}
-            };
-            reader.readAsText(file);
-            e.target.value = '';
-        });
+        const aguaInputRestaurar = $('aguaInputRestaurar');
+        if (aguaInputRestaurar) {
+            aguaInputRestaurar.addEventListener('change', (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = () => {
+                    try {
+                        const parsed = JSON.parse(reader.result);
+                        if (Array.isArray(parsed.historico)) {
+                            gravarJsonSeguro(STORAGE_AGUA_HIST, parsed.historico);
+                            renderizarAguaHistorico();
+                        }
+                    } catch (err) {}
+                };
+                reader.readAsText(file);
+                e.target.value = '';
+            });
+        }
 
-        document.getElementById('aguaBtnCsv').addEventListener('click', () => {
-            const lista = lerJsonSeguro(STORAGE_AGUA_HIST, []);
-            if (!lista.length) return;
-            const linhas = ['Mes,Anterior_m3,Atual_m3,Consumo_m3,Total_BRL', ...lista.map(r => `${r.mes},${r.anterior},${r.atual},${r.consumo},${r.total.toFixed(2)}`)];
-            const blob = new Blob([linhas.join('\n')], { type: 'text/csv;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url; a.download = 'historico-agua-sabesp.csv'; a.click();
-            URL.revokeObjectURL(url);
-        });
+        const aguaBtnCsv = $('aguaBtnCsv');
+        if (aguaBtnCsv) {
+            aguaBtnCsv.addEventListener('click', () => {
+                const lista = lerJsonSeguro(STORAGE_AGUA_HIST, []);
+                if (!lista.length) return;
+                const linhas = ['Mes,Anterior_m3,Atual_m3,Consumo_m3,Total_BRL', ...lista.map(r => `${r.mes},${r.anterior},${r.atual},${r.consumo},${Number(r.total || 0).toFixed(2)}`)];
+                const blob = new Blob([linhas.join('\n')], { type: 'text/csv;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url; a.download = 'historico-agua-sabesp.csv'; a.click();
+                URL.revokeObjectURL(url);
+            });
+        }
 
-        document.getElementById('aguaBtnCopiar').addEventListener('click', async () => {
-            const d = calcularAgua();
-            const txt = `Água Sabesp: ${d.anterior} → ${d.atual} m³ (${d.consumo} m³) | Total: ${document.getElementById('aguaValorTotal').textContent}`;
-            const ok = await copiarTextoSeguro(txt);
-            const sp = document.getElementById('aguaTextoCopiar');
-            sp.textContent = ok ? 'Copiado!' : 'Erro';
-            setTimeout(() => { sp.textContent = 'Copiar Resumo'; }, 2000);
-        });
+        const aguaBtnCopiar = $('aguaBtnCopiar');
+        if (aguaBtnCopiar) {
+            aguaBtnCopiar.addEventListener('click', async () => {
+                const d = calcularAgua();
+                const totalEl = $('aguaValorTotal');
+                const txt = `Água Sabesp: ${d.anterior} → ${d.atual} m³ (${d.consumo} m³) | Total: ${totalEl ? totalEl.textContent : formatarBRL(d.totalGeral)}`;
+                const ok = await copiarTextoSeguro(txt);
+                setTexto('aguaTextoCopiar', ok ? 'Copiado!' : 'Erro');
+                setTimeout(() => { setTexto('aguaTextoCopiar', 'Copiar Resumo'); }, 2000);
+            });
+        }
 
-        [aguaAnt, aguaAtu].forEach(el => el.addEventListener('input', calcularAgua));
-        [aguaCat, aguaVig, aguaEsg, aguaTrc, aguaMes].forEach(el => el.addEventListener('change', calcularAgua));
+        [aguaAnt, aguaAtu].filter(Boolean).forEach(el => el.addEventListener('input', calcularAgua));
+        [aguaCat, aguaVig, aguaEsg, aguaTrc, aguaMes].filter(Boolean).forEach(el => el.addEventListener('change', calcularAgua));
         document.querySelectorAll('.agua-btn-add').forEach(btn => {
             btn.addEventListener('click', () => {
-                const delta = parseInt(btn.getAttribute('data-add'), 10);
-                const ant = parseInt(aguaAnt.value, 10) || 0;
-                const atu = parseInt(aguaAtu.value, 10) || ant;
-                aguaAtu.value = Math.max(0, atu + delta);
+                const delta = parseInt(btn.getAttribute('data-add'), 10) || 0;
+                const ant = aguaAnt ? (parseInt(aguaAnt.value, 10) || 0) : 0;
+                const atu = aguaAtu ? (parseInt(aguaAtu.value, 10) || ant) : ant;
+                if (aguaAtu) aguaAtu.value = String(Math.max(0, atu + delta));
                 calcularAgua();
             });
         });
-        document.getElementById('aguaBtnLimpar').addEventListener('click', () => {
-            aguaAnt.value = '0'; aguaAtu.value = '0'; aguaAnt.focus(); calcularAgua();
-        });
 
+        const aguaBtnLimpar = $('aguaBtnLimpar');
+        if (aguaBtnLimpar) {
+            aguaBtnLimpar.addEventListener('click', () => {
+                if (aguaAnt) aguaAnt.value = '0';
+                if (aguaAtu) aguaAtu.value = '0';
+                if (aguaAnt) aguaAnt.focus();
+                calcularAgua();
+            });
+        }
 function salvarEstadoEnergia() {
             gravarJsonSeguro(STORAGE_ENERGIA_ESTADO, {
-                anterior: energiaAnt.value,
-                atual: energiaAtu.value,
-                categoria: energiaCat.value,
-                bandeira: energiaBan.value,
-                cip: energiaCip.value,
-                tributos: energiaTrib.checked,
-                mes: energiaMes.value
+                anterior: energiaAnt ? energiaAnt.value : '3420',
+                atual: energiaAtu ? energiaAtu.value : '3605',
+                categoria: energiaCat ? energiaCat.value : 'residencial',
+                bandeira: energiaBan ? energiaBan.value : 'verde',
+                cip: energiaCip ? energiaCip.value : '18.50',
+                tributos: energiaTrib ? energiaTrib.checked : true,
+                mes: energiaMes ? energiaMes.value : ''
             });
         }
 
         function carregarEstadoEnergia() {
             const st = lerJsonSeguro(STORAGE_ENERGIA_ESTADO, null);
             if (!st) return;
-            if (typeof st.anterior === 'string') energiaAnt.value = st.anterior;
-            if (typeof st.atual === 'string') energiaAtu.value = st.atual;
-            if (st.categoria && TABELAS_ENERGIA[st.categoria]) energiaCat.value = st.categoria;
-            if (st.bandeira && BANDEIRAS_ANEEL[st.bandeira]) energiaBan.value = st.bandeira;
-            if (typeof st.cip === 'string') energiaCip.value = st.cip;
-            if (typeof st.tributos === 'boolean') energiaTrib.checked = st.tributos;
-            if (typeof st.mes === 'string' && st.mes) energiaMes.value = st.mes;
+            if (energiaAnt && typeof st.anterior === 'string') energiaAnt.value = st.anterior;
+            if (energiaAtu && typeof st.atual === 'string') energiaAtu.value = st.atual;
+            if (energiaCat && st.categoria && TABELAS_ENERGIA[st.categoria]) energiaCat.value = st.categoria;
+            if (energiaBan && st.bandeira && BANDEIRAS_ANEEL[st.bandeira]) energiaBan.value = st.bandeira;
+            if (energiaCip && typeof st.cip === 'string') energiaCip.value = st.cip;
+            if (energiaTrib && typeof st.tributos === 'boolean') energiaTrib.checked = st.tributos;
+            if (energiaMes && typeof st.mes === 'string' && st.mes) energiaMes.value = st.mes;
         }
 
         function atualizarAlertaFaixaEnergia(consumo, faixas) {
-            const box = document.getElementById('energiaAlertaFaixa');
-            const icone = document.getElementById('energiaAlertaFaixaIcone');
-            const titulo = document.getElementById('energiaAlertaFaixaTitulo');
-            const texto = document.getElementById('energiaAlertaFaixaTexto');
+            const box = $('energiaAlertaFaixa');
+            const icone = $('energiaAlertaFaixaIcone');
+            if (!box || !icone) return;
 
             let idxAtual = -1;
             for (let i = 0; i < faixas.length; i++) {
@@ -1235,28 +1058,32 @@ function salvarEstadoEnergia() {
                 box.className = 'rounded-2xl border border-amber-200 bg-amber-50 text-amber-900 p-4 flex items-start gap-3 no-print';
                 icone.className = 'p-2 rounded-xl shrink-0 bg-amber-100 text-amber-700';
                 icone.innerHTML = '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" /></svg>';
-                titulo.textContent = `Falta${dist === 1 ? '' : 'm'} ${dist} kWh para mudar de faixa`;
-                texto.innerHTML = `Acima de <strong>${atualFaixa.max} kWh</strong>, o excedente entra em <strong>${proxFaixa.label}</strong> (${formatarBRL(proxFaixa.rate)}/kWh).`;
+                setTexto('energiaAlertaFaixaTitulo', `Falta${dist === 1 ? '' : 'm'} ${dist} kWh para mudar de faixa`);
+                setHtml('energiaAlertaFaixaTexto', `Acima de <strong>${atualFaixa.max} kWh</strong>, o excedente entra em <strong>${proxFaixa.label}</strong> (${formatarBRL(proxFaixa.rate)}/kWh).`);
             } else {
                 box.classList.add('hidden');
             }
         }
 
-function calcularEnergia() {
-            const anterior = parseInt(energiaAnt.value, 10) || 0;
-            const atual = parseInt(energiaAtu.value, 10) || 0;
-            const alerta = document.getElementById('energiaAlertaLeitura');
-            if (energiaAtu.value !== '' && atual < anterior) {
-                alerta.classList.remove('hidden');
-            } else {
-                alerta.classList.add('hidden');
+        function calcularEnergia() {
+            const anterior = energiaAnt ? (parseInt(energiaAnt.value, 10) || 0) : 0;
+            const atual = energiaAtu ? (parseInt(energiaAtu.value, 10) || 0) : 0;
+            const alerta = $('energiaAlertaLeitura');
+            if (alerta) {
+                if (energiaAtu && energiaAtu.value !== '' && atual < anterior) {
+                    alerta.classList.remove('hidden');
+                } else {
+                    alerta.classList.add('hidden');
+                }
             }
 
             const consumo = Math.max(0, atual - anterior);
-            const tabela = TABELAS_ENERGIA[energiaCat.value];
-            const bandInfo = BANDEIRAS_ANEEL[energiaBan.value];
-            const cip = Math.max(0, parseFloat(energiaCip.value) || 0);
-            const aplicarTrib = energiaTrib.checked;
+            const catKey = (energiaCat && TABELAS_ENERGIA[energiaCat.value]) ? energiaCat.value : 'residencial';
+            const bandKey = (energiaBan && BANDEIRAS_ANEEL[energiaBan.value]) ? energiaBan.value : 'verde';
+            const tabela = TABELAS_ENERGIA[catKey];
+            const bandInfo = BANDEIRAS_ANEEL[bandKey];
+            const cip = energiaCip ? Math.max(0, parseFloat(energiaCip.value) || 0) : 0;
+            const aplicarTrib = energiaTrib ? energiaTrib.checked : true;
 
             let subConsumo = 0;
             const faixasCalc = tabela.faixas.map((f) => {
@@ -1275,109 +1102,119 @@ function calcularEnergia() {
             const tribEst = aplicarTrib ? baseEnergia * 0.22 : 0;
             const totalGeral = baseEnergia + tribEst + cip;
 
-            document.getElementById('energiaBadgeCategoria').textContent = tabela.nome;
-            document.getElementById('energiaValorTotal').textContent = formatarBRL(totalGeral);
-            document.getElementById('energiaConsumoKwh').textContent = consumo.toLocaleString('pt-BR');
-            document.getElementById('energiaStatusBandeira').textContent = bandInfo.nome;
-            document.getElementById('energiaValorBase').textContent = formatarBRL(baseEnergia);
-            document.getElementById('energiaValorTributos').textContent = aplicarTrib ? formatarBRL(tribEst) : 'Não incluído';
-            document.getElementById('energiaValorCipCard').textContent = formatarBRL(cip);
+            setTexto('energiaBadgeCategoria', tabela.nome);
+            setTexto('energiaValorTotal', formatarBRL(totalGeral));
+            setTexto('energiaConsumoKwh', consumo.toLocaleString('pt-BR'));
+            setTexto('energiaStatusBandeira', bandInfo.nome);
+            setTexto('energiaValorBase', formatarBRL(baseEnergia));
+            setTexto('energiaValorTributos', aplicarTrib ? formatarBRL(tribEst) : 'Não incluído');
+            setTexto('energiaValorCipCard', formatarBRL(cip));
 
-            const tbody = document.getElementById('energiaTabelaFaixas');
-            tbody.innerHTML = '';
-            faixasCalc.forEach((f) => {
-                const tr = document.createElement('tr');
-                tr.className = f.ativa ? 'bg-white text-slate-800' : 'bg-slate-50/40 text-slate-400';
-                tr.innerHTML = `
-                    <td class="py-3 px-4 font-medium">${f.label}</td>
-                    <td class="py-3 px-3 text-center">${f.qtd} kWh</td>
-                    <td class="py-3 px-3 text-right">${formatarBRL(f.rate)}</td>
-                    <td class="py-3 px-4 text-right font-bold ${f.ativa ? 'text-amber-800' : ''}">${formatarBRL(f.sub)}</td>
-                `;
-                tbody.appendChild(tr);
-            });
+            const tbody = $('energiaTabelaFaixas');
+            if (tbody) {
+                tbody.innerHTML = '';
+                faixasCalc.forEach((f) => {
+                    const tr = document.createElement('tr');
+                    tr.className = f.ativa ? 'bg-white text-slate-800' : 'bg-slate-50/40 text-slate-400';
+                    tr.innerHTML = `
+                        <td class="py-3 px-4 font-medium">${f.label}</td>
+                        <td class="py-3 px-3 text-center">${f.qtd} kWh</td>
+                        <td class="py-3 px-3 text-right">${formatarBRL(f.rate)}</td>
+                        <td class="py-3 px-4 text-right font-bold ${f.ativa ? 'text-amber-800' : ''}">${formatarBRL(f.sub)}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
 
-            document.getElementById('energiaRodapeConsumo').textContent = formatarBRL(subConsumo);
-            document.getElementById('energiaRodapeLabelBand').textContent = `Adicional ${bandInfo.nome}`;
-            document.getElementById('energiaRodapeBand').textContent = formatarBRL(adBand);
-            document.getElementById('energiaRodapeTrib').textContent = aplicarTrib ? formatarBRL(tribEst) : 'R$ 0,00';
-            document.getElementById('energiaRodapeCip').textContent = formatarBRL(cip);
-            document.getElementById('energiaRodapeTotal').textContent = formatarBRL(totalGeral);
+            setTexto('energiaRodapeConsumo', formatarBRL(subConsumo));
+            setTexto('energiaRodapeLabelBand', `Adicional ${bandInfo.nome}`);
+            setTexto('energiaRodapeBand', formatarBRL(adBand));
+            setTexto('energiaRodapeTrib', aplicarTrib ? formatarBRL(tribEst) : 'R$ 0,00');
+            setTexto('energiaRodapeCip', formatarBRL(cip));
+            setTexto('energiaRodapeTotal', formatarBRL(totalGeral));
 
             atualizarAlertaFaixaEnergia(consumo, faixasCalc);
             salvarEstadoEnergia();
             return { anterior, atual, consumo, totalGeral };
         }
-
 function renderizarEnergiaHistorico() {
             const lista = lerJsonSeguro(STORAGE_ENERGIA_HIST, []);
             const cron = [...lista].sort((a, b) => a.mes.localeCompare(b.mes));
             const labels = cron.map(i => formatarMesCurto(i.mes));
-            const valores = cron.map(i => Number(i.total.toFixed(2)));
-            const consumos = cron.map(i => i.consumo);
+            const valores = cron.map(i => Number((i.total || 0).toFixed(2)));
+            const consumos = cron.map(i => Number(i.consumo || 0));
 
-            document.getElementById('energiaBadgeQtdMeses').textContent =
-                lista.length === 1 ? '1 mês registrado' : `${lista.length} meses registrados`;
+            setTexto('energiaBadgeQtdMeses', lista.length === 1 ? '1 mês registrado' : `${lista.length} meses registrados`);
 
             if (lista.length > 0) {
-                document.getElementById('energiaMediaGasto').textContent = formatarBRL(valores.reduce((a, b) => a + b, 0) / lista.length);
-                document.getElementById('energiaMediaConsumo').textContent = `${(consumos.reduce((a, b) => a + b, 0) / lista.length).toFixed(1).replace('.', ',')} kWh`;
-                document.getElementById('energiaMaiorGasto').textContent = formatarBRL(Math.max(...valores));
+                setTexto('energiaMediaGasto', formatarBRL(valores.reduce((a, b) => a + b, 0) / lista.length));
+                setTexto('energiaMediaConsumo', `${(consumos.reduce((a, b) => a + b, 0) / lista.length).toFixed(1).replace('.', ',')} kWh`);
+                setTexto('energiaMaiorGasto', formatarBRL(Math.max(...valores)));
             } else {
-                document.getElementById('energiaMediaGasto').textContent = 'R$ 0,00';
-                document.getElementById('energiaMediaConsumo').textContent = '0 kWh';
-                document.getElementById('energiaMaiorGasto').textContent = 'R$ 0,00';
+                setTexto('energiaMediaGasto', 'R$ 0,00');
+                setTexto('energiaMediaConsumo', '0 kWh');
+                setTexto('energiaMaiorGasto', 'R$ 0,00');
             }
 
-            if (typeof Chart !== 'undefined') {
-                const ctxL = document.getElementById('energiaGraficoLinhas').getContext('2d');
-                if (energiaGrafLinhas) energiaGrafLinhas.destroy();
-                energiaGrafLinhas = new Chart(ctxL, {
-                    type: 'line',
-                    data: {
-                        labels: labels.length ? labels : ['Sem dados'],
-                        datasets: [{
-                            label: 'Valor (R$)',
-                            data: valores.length ? valores : [0],
-                            borderColor: '#d97706',
-                            backgroundColor: 'rgba(217, 119, 6, 0.14)',
-                            borderWidth: 2.5,
-                            pointRadius: 4,
-                            fill: true,
-                            tension: 0.3
-                        }]
-                    },
-                    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { font: { size: 10 }, callback: v => 'R$ ' + v } }, x: { ticks: { font: { size: 10 } } } } }
-                });
+            try {
+                if (typeof Chart !== 'undefined') {
+                    const canvasL = $('energiaGraficoLinhas');
+                    if (canvasL) {
+                        const ctxL = canvasL.getContext('2d');
+                        if (energiaGrafLinhas) energiaGrafLinhas.destroy();
+                        energiaGrafLinhas = new Chart(ctxL, {
+                            type: 'line',
+                            data: {
+                                labels: labels.length ? labels : ['Sem dados'],
+                                datasets: [{
+                                    label: 'Valor (R$)',
+                                    data: valores.length ? valores : [0],
+                                    borderColor: '#d97706',
+                                    backgroundColor: 'rgba(217, 119, 6, 0.14)',
+                                    borderWidth: 2.5,
+                                    pointRadius: 4,
+                                    fill: true,
+                                    tension: 0.3
+                                }]
+                            },
+                            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { font: { size: 10 }, callback: v => 'R$ ' + v } }, x: { ticks: { font: { size: 10 } } } } }
+                        });
+                    }
 
-                const ctxB = document.getElementById('energiaGraficoBarras').getContext('2d');
-                if (energiaGrafBarras) energiaGrafBarras.destroy();
-                energiaGrafBarras = new Chart(ctxB, {
-                    type: 'bar',
-                    data: {
-                        labels: labels.length ? labels : ['Sem dados'],
-                        datasets: [{
-                            label: 'Consumo (kWh)',
-                            data: consumos.length ? consumos : [0],
-                            backgroundColor: '#ea580c',
-                            borderRadius: 6,
-                            maxBarThickness: 32
-                        }]
-                    },
-                    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { font: { size: 10 }, callback: v => v + ' kWh' } }, x: { ticks: { font: { size: 10 } } } } }
-                });
-            }
+                    const canvasB = $('energiaGraficoBarras');
+                    if (canvasB) {
+                        const ctxB = canvasB.getContext('2d');
+                        if (energiaGrafBarras) energiaGrafBarras.destroy();
+                        energiaGrafBarras = new Chart(ctxB, {
+                            type: 'bar',
+                            data: {
+                                labels: labels.length ? labels : ['Sem dados'],
+                                datasets: [{
+                                    label: 'Consumo (kWh)',
+                                    data: consumos.length ? consumos : [0],
+                                    backgroundColor: '#ea580c',
+                                    borderRadius: 6,
+                                    maxBarThickness: 32
+                                }]
+                            },
+                            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { font: { size: 10 }, callback: v => v + ' kWh' } }, x: { ticks: { font: { size: 10 } } } } }
+                        });
+                    }
+                }
+            } catch (e) {}
 
-            const tbody = document.getElementById('energiaHistoricoBody');
+            const tbody = $('energiaHistoricoBody');
+            if (!tbody) return;
             const desc = [...lista].sort((a, b) => b.mes.localeCompare(a.mes));
             if (!desc.length) {
                 tbody.innerHTML = '<tr><td colspan="5" class="py-6 px-4 text-center text-xs text-slate-400">Nenhum mês salvo ainda.</td></tr>';
                 return;
             }
-            const maxC = Math.max(...desc.map(i => i.consumo), 1);
+            const maxC = Math.max(...desc.map(i => Number(i.consumo || 0)), 1);
             tbody.innerHTML = '';
             desc.forEach((item) => {
-                const pct = Math.min(100, Math.round((item.consumo / maxC) * 100));
+                const cons = Number(item.consumo || 0);
+                const pct = Math.min(100, Math.round((cons / maxC) * 100));
                 const tr = document.createElement('tr');
                 tr.className = 'bg-white text-slate-800 text-xs sm:text-sm';
                 tr.innerHTML = `
@@ -1385,7 +1222,7 @@ function renderizarEnergiaHistorico() {
                     <td class="py-2.5 px-3 text-center text-slate-600">${item.anterior} → ${item.atual}</td>
                     <td class="py-2.5 px-3">
                         <div class="flex items-center gap-2">
-                            <span class="font-semibold w-16 shrink-0">${item.consumo} kWh</span>
+                            <span class="font-semibold w-16 shrink-0">${cons} kWh</span>
                             <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden"><div class="bg-amber-600 h-2 rounded-full" style="width:${pct}%"></div></div>
                         </div>
                     </td>
@@ -1402,88 +1239,111 @@ function renderizarEnergiaHistorico() {
                 });
             });
         }
+const energiaBtnSalvar = $('energiaBtnSalvarMes');
+        if (energiaBtnSalvar) {
+            energiaBtnSalvar.addEventListener('click', () => {
+                const d = calcularEnergia();
+                const mes = (energiaMes && energiaMes.value) || new Date().toISOString().slice(0, 7);
+                const lista = lerJsonSeguro(STORAGE_ENERGIA_HIST, []).filter(r => r.mes !== mes);
+                lista.push({ mes, anterior: d.anterior, atual: d.atual, consumo: d.consumo, total: d.totalGeral });
+                gravarJsonSeguro(STORAGE_ENERGIA_HIST, lista);
+                renderizarEnergiaHistorico();
+                if (energiaGrafLinhas) energiaGrafLinhas.resize();
+                if (energiaGrafBarras) energiaGrafBarras.resize();
+                setTexto('energiaFeedbackSalvar', `Referência ${formatarMesCurto(mes)} salva!`);
+                setTimeout(() => { setTexto('energiaFeedbackSalvar', ''); }, 2500);
+            });
+        }
 
-document.getElementById('energiaBtnSalvarMes').addEventListener('click', () => {
-            const d = calcularEnergia();
-            const mes = energiaMes.value || new Date().toISOString().slice(0, 7);
-            const lista = lerJsonSeguro(STORAGE_ENERGIA_HIST, []).filter(r => r.mes !== mes);
-            lista.push({ mes, anterior: d.anterior, atual: d.atual, consumo: d.consumo, total: d.totalGeral });
-            gravarJsonSeguro(STORAGE_ENERGIA_HIST, lista);
-            renderizarEnergiaHistorico();
-            const fb = document.getElementById('energiaFeedbackSalvar');
-            fb.textContent = `Referência ${formatarMesCurto(mes)} salva!`;
-            setTimeout(() => { fb.textContent = ''; }, 2500);
-        });
+        const energiaBtnBackup = $('energiaBtnBackup');
+        if (energiaBtnBackup) {
+            energiaBtnBackup.addEventListener('click', () => {
+                const payload = { tipo: 'energia_sp', exportadoEm: new Date().toISOString(), historico: lerJsonSeguro(STORAGE_ENERGIA_HIST, []) };
+                const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url; a.download = 'backup-energia-sp.json'; a.click();
+                URL.revokeObjectURL(url);
+            });
+        }
 
-        document.getElementById('energiaBtnBackup').addEventListener('click', () => {
-            const payload = { tipo: 'energia_sp', exportadoEm: new Date().toISOString(), historico: lerJsonSeguro(STORAGE_ENERGIA_HIST, []) };
-            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url; a.download = 'backup-energia-sp.json'; a.click();
-            URL.revokeObjectURL(url);
-        });
+        const energiaInputRestaurar = $('energiaInputRestaurar');
+        if (energiaInputRestaurar) {
+            energiaInputRestaurar.addEventListener('change', (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = () => {
+                    try {
+                        const parsed = JSON.parse(reader.result);
+                        if (Array.isArray(parsed.historico)) {
+                            gravarJsonSeguro(STORAGE_ENERGIA_HIST, parsed.historico);
+                            renderizarEnergiaHistorico();
+                        }
+                    } catch (err) {}
+                };
+                reader.readAsText(file);
+                e.target.value = '';
+            });
+        }
 
-        document.getElementById('energiaInputRestaurar').addEventListener('change', (e) => {
-            const file = e.target.files && e.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = () => {
-                try {
-                    const parsed = JSON.parse(reader.result);
-                    if (Array.isArray(parsed.historico)) {
-                        gravarJsonSeguro(STORAGE_ENERGIA_HIST, parsed.historico);
-                        renderizarEnergiaHistorico();
-                    }
-                } catch (err) {}
-            };
-            reader.readAsText(file);
-            e.target.value = '';
-        });
+        const energiaBtnCsv = $('energiaBtnCsv');
+        if (energiaBtnCsv) {
+            energiaBtnCsv.addEventListener('click', () => {
+                const lista = lerJsonSeguro(STORAGE_ENERGIA_HIST, []);
+                if (!lista.length) return;
+                const linhas = ['Mes,Anterior_kWh,Atual_kWh,Consumo_kWh,Total_BRL', ...lista.map(r => `${r.mes},${r.anterior},${r.atual},${r.consumo},${Number(r.total || 0).toFixed(2)}`)];
+                const blob = new Blob([linhas.join('\n')], { type: 'text/csv;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url; a.download = 'historico-energia-sp.csv'; a.click();
+                URL.revokeObjectURL(url);
+            });
+        }
 
-        document.getElementById('energiaBtnCsv').addEventListener('click', () => {
-            const lista = lerJsonSeguro(STORAGE_ENERGIA_HIST, []);
-            if (!lista.length) return;
-            const linhas = ['Mes,Anterior_kWh,Atual_kWh,Consumo_kWh,Total_BRL', ...lista.map(r => `${r.mes},${r.anterior},${r.atual},${r.consumo},${r.total.toFixed(2)}`)];
-            const blob = new Blob([linhas.join('\n')], { type: 'text/csv;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url; a.download = 'historico-energia-sp.csv'; a.click();
-            URL.revokeObjectURL(url);
-        });
+        const energiaBtnCopiar = $('energiaBtnCopiar');
+        if (energiaBtnCopiar) {
+            energiaBtnCopiar.addEventListener('click', async () => {
+                const d = calcularEnergia();
+                const totalEl = $('energiaValorTotal');
+                const txt = `Energia SP: ${d.anterior} → ${d.atual} kWh (${d.consumo} kWh) | Total: ${totalEl ? totalEl.textContent : formatarBRL(d.totalGeral)}`;
+                const ok = await copiarTextoSeguro(txt);
+                setTexto('energiaTextoCopiar', ok ? 'Copiado!' : 'Erro');
+                setTimeout(() => { setTexto('energiaTextoCopiar', 'Copiar Resumo'); }, 2000);
+            });
+        }
 
-        document.getElementById('energiaBtnCopiar').addEventListener('click', async () => {
-            const d = calcularEnergia();
-            const txt = `Energia SP: ${d.anterior} → ${d.atual} kWh (${d.consumo} kWh) | Total: ${document.getElementById('energiaValorTotal').textContent}`;
-            const ok = await copiarTextoSeguro(txt);
-            const sp = document.getElementById('energiaTextoCopiar');
-            sp.textContent = ok ? 'Copiado!' : 'Erro';
-            setTimeout(() => { sp.textContent = 'Copiar Resumo'; }, 2000);
-        });
+        [energiaAnt, energiaAtu, energiaCip].filter(Boolean).forEach(el => el.addEventListener('input', calcularEnergia));
+        [energiaCat, energiaBan, energiaTrib, energiaMes].filter(Boolean).forEach(el => el.addEventListener('change', calcularEnergia));
 
-        [energiaAnt, energiaAtu, energiaCip].forEach(el => el.addEventListener('input', calcularEnergia));
-        [energiaCat, energiaBan, energiaTrib, energiaMes].forEach(el => el.addEventListener('change', calcularEnergia));
         document.querySelectorAll('.energia-btn-add').forEach(btn => {
             btn.addEventListener('click', () => {
-                const delta = parseInt(btn.getAttribute('data-add'), 10);
-                const ant = parseInt(energiaAnt.value, 10) || 0;
-                const atu = parseInt(energiaAtu.value, 10) || ant;
-                energiaAtu.value = Math.max(0, atu + delta);
+                const delta = parseInt(btn.getAttribute('data-add'), 10) || 0;
+                const ant = energiaAnt ? (parseInt(energiaAnt.value, 10) || 0) : 0;
+                const atu = energiaAtu ? (parseInt(energiaAtu.value, 10) || ant) : ant;
+                if (energiaAtu) energiaAtu.value = String(Math.max(0, atu + delta));
                 calcularEnergia();
             });
         });
-        document.getElementById('energiaBtnLimpar').addEventListener('click', () => {
-            energiaAnt.value = '0'; energiaAtu.value = '0'; energiaAnt.focus(); calcularEnergia();
-        });
 
-tabAgua.addEventListener('click', () => alternarAba('agua'));
-        tabEnergia.addEventListener('click', () => alternarAba('energia'));
-        document.getElementById('btnImprimir').addEventListener('click', () => window.print());
+        const energiaBtnLimpar = $('energiaBtnLimpar');
+        if (energiaBtnLimpar) {
+            energiaBtnLimpar.addEventListener('click', () => {
+                if (energiaAnt) energiaAnt.value = '0';
+                if (energiaAtu) energiaAtu.value = '0';
+                if (energiaAnt) energiaAnt.focus();
+                calcularEnergia();
+            });
+        }
+if (tabAgua) tabAgua.addEventListener('click', () => alternarAba('agua'));
+        if (tabEnergia) tabEnergia.addEventListener('click', () => alternarAba('energia'));
+        const btnImprimir = $('btnImprimir');
+        if (btnImprimir) btnImprimir.addEventListener('click', () => window.print());
 
-        window.addEventListener('DOMContentLoaded', () => {
+        function iniciarSimulador() {
             const mesAtual = new Date().toISOString().slice(0, 7);
-            if (!aguaMes.value) aguaMes.value = mesAtual;
-            if (!energiaMes.value) energiaMes.value = mesAtual;
+            if (aguaMes && !aguaMes.value) aguaMes.value = mesAtual;
+            if (energiaMes && !energiaMes.value) energiaMes.value = mesAtual;
 
             carregarEstadoAgua();
             carregarEstadoEnergia();
@@ -1498,9 +1358,13 @@ tabAgua.addEventListener('click', () => alternarAba('agua'));
                 if (v === 'agua' || v === 'energia') abaSalva = v;
             } catch (e) {}
             alternarAba(abaSalva);
-        });
+        }
 
+        if (document.readyState === 'loading') {
+            window.addEventListener('DOMContentLoaded', iniciarSimulador);
+        } else {
+            iniciarSimulador();
+        }
 </script>
 </body>
-
 </html>
